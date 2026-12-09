@@ -11,7 +11,7 @@ SOURCES = $(addprefix $(SRC_DIR), main.c)
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/
-LDLIBS = -lX11 -lmlx -lXext -lft
+LDLIBS = -lmlx -lX11 -lXext -lft
 
 all: libs $(NAME)
 
