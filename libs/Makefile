@@ -1,0 +1,24 @@
+LIBS = ./minilibx-linux/ ./libft/
+
+all:
+	for lib in $(LIBS); do \
+		$(MAKE) -C $$lib; \
+	done
+
+init-submodules:
+	git submodule update --init --recurse
+
+clean:
+	for lib in $(LIBS); do \
+		$(MAKE) -C $$lib clean; \
+	done
+
+fclean:
+	for lib in $(LIBS); do \
+		$(MAKE) -C $$lib fclean; \
+	done
+
+re:
+	for lib in $(LIBS); do \
+		$(MAKE) -C $$lib re; \
+	done
