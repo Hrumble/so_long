@@ -2,3 +2,4 @@ build/
 /so_long
 compile_commands.json
 compile_flags.txt
+/.cache

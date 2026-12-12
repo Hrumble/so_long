@@ -10,8 +10,8 @@ NAME = ./so_long
 SOURCES = $(addprefix $(SRC_DIR), main.c)
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
-LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/
-LDLIBS = -lmlx -lX11 -lXext -lft
+LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/ -L$(LIB_DIR)libmem/
+LDLIBS = -lmem -lmlx -lX11 -lXext -lft
 
 all: libs $(NAME)
 

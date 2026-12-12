@@ -1,6 +1,6 @@
-LIBS = ./minilibx-linux/ ./libft/
+LIBS = ./minilibx-linux/ ./libft/ ./libmem/
 
-all:
+all: init-submodules
 	for lib in $(LIBS); do \
 		$(MAKE) -C $$lib; \
 	done

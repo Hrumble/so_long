@@ -1,3 +1,6 @@
 [submodule "libs/libft"]
 	path = libs/libft
 	url = git@github.com:/hrumble/libft
+[submodule "libs/libmem"]
+	path = libs/libmem
+	url = git@github.com:/hrumble/libmem
