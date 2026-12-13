@@ -1,17 +1,21 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 INCLUDES = -I./libs/minilibx-linux/ -I./include/ -I./src/internal \
-		   -I./libs/libft/include/
+		   -I./libs/libft/include/ -I./libs/libmem/include/
 BUILD_DIR = ./build/
 SRC_DIR = ./src/
 LIB_DIR = ./libs/
 NAME = ./so_long
 
-SOURCES = $(addprefix $(SRC_DIR), main.c)
+SOURCES = $(addprefix $(SRC_DIR), main.c) \
+		  $(addprefix $(SRC_DIR)vector/, vec2_op.c vec2_fop.c vec2_bool.c \
+		  vec2_utils.c ) \
+		  $(addprefix $(SRC_DIR)game/, game_handle_input.c game_loop.c \
+		  game_render.c game_setup.c )
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/ -L$(LIB_DIR)libmem/
-LDLIBS = -lmem -lmlx -lX11 -lXext -lft
+LDLIBS = -lft -lm -lmem -lmlx -lX11 -lXext
 
 all: libs $(NAME)
 
@@ -23,7 +27,7 @@ $(NAME): $(OBJECTS)
 		-o $(NAME)
 
 $(BUILD_DIR)%.o: $(SRC_DIR)%.c
-	@mkdir -p $(BUILD_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) -c $(CFLAGS) $(INCLUDES) $< -o $@
 
 clean:

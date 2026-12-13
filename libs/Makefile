@@ -6,7 +6,7 @@ all: init-submodules
 	done
 
 init-submodules:
-	git submodule update --init --recurse
+	git submodule update --init --recursive
 
 clean:
 	for lib in $(LIBS); do \
