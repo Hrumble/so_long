@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:12:55 by user              #+#    #+#             */
-/*   Updated: 2026/12/13 12:07:34 by user             ###   ########.fr       */
+/*   Updated: 2026/12/14 20:19:59 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	game_loop_hook(t_game *game)
 {
-	(void)param;
+	(void)game;
 	game_render();
 	return (1);
 }

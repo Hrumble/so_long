@@ -17,6 +17,8 @@
 
 static int	_world_line_parse(char *line)
 {
+	if (!*line)
+		return (0);
 	while (*line)
 }
 

@@ -15,6 +15,7 @@
 # include "vector.h"
 
 typedef struct s_player {
+	char	*name;
 	t_vec2	position;
 }	t_player;
 

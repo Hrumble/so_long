@@ -10,12 +10,12 @@ NAME = ./so_long
 SOURCES = $(addprefix $(SRC_DIR), main.c) \
 		  $(addprefix $(SRC_DIR)vector/, vec2_op.c vec2_fop.c vec2_bool.c \
 		  vec2_utils.c ) \
-		  $(addprefix $(SRC_DIR)game/, game_handle_input.c game_loop.c \
-		  game_render.c game_setup.c )
+		  $(addprefix $(SRC_DIR)game/,  game_loop.c game_render.c \
+		  game_setup.c game_mouse_hook.c game_key_hook.c)
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/ -L$(LIB_DIR)libmem/
-LDLIBS = -lft -lm -lmem -lmlx -lX11 -lXext
+LDLIBS = -lm -lmem -lft -lmlx -lX11 -lXext
 
 all: libs $(NAME)
 
