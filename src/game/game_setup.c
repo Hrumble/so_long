@@ -38,7 +38,7 @@ static int	_window_init(t_window *window, t_game *game)
 
 int	game_init(t_game *game)
 {
-	game->arena = arena_new(2048);
+	game->arena = arena_new(4096);
 	if (!game->arena)
 		return (0);
 	game->win = arena_alloc(game->arena, sizeof(t_window));

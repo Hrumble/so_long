@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:47:57 by user              #+#    #+#             */
-/*   Updated: 2026/12/13 15:26:35 by user             ###   ########.fr       */
+/*   Updated: 2026/12/15 11:17:21 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,14 @@ typedef enum e_celltype
 
 typedef struct s_world
 {
-	int	width;
-	int	height;
-	int	*grid;
+	int		width;
+	int		height;
+	t_cell	*grid;
+	int		*entities;
 }	t_world;
 
 int		world_init(t_world *world);
-t_cell	get_cell_at(t_vec2 pos);
-t_cell	set_cell_at(t_vec2 pos, t_cell cell_type);
+t_cell	get_cell_at(t_world *world, t_vec2 pos);
+int		set_cell_at(t_world *world, t_vec2 pos, t_cell cell_type);
 
 #endif
