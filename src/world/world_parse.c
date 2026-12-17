@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:40 by user              #+#    #+#             */
-/*   Updated: 2026/12/15 11:26:17 by user             ###   ########.fr       */
+/*   Updated: 2026/12/17 10:31:18 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 static int	_world_char_parse(t_world *world, char c, int x, int y)
 {
 	if (c == '1')
-		return (!set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL));
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL));
 	if (c == '0')
-		return (!set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE));
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE));
 	return (0);
 }
 
@@ -38,6 +38,7 @@ static t_world	*_setup_world(t_arena *arena)
 	world->grid = arena_alloc(arena, sizeof(int) * 16);
 	if (!world->grid)
 		return (NULL);
+	world->grid_size = 16;
 	world->width = 0;
 	world->height = 0;
 	return (world);
@@ -51,13 +52,15 @@ static int	_world_line_parse(t_world *world, char *line)
 	int	x;
 
 	x = 0;
-	while (line[x])
+	while (line[x] && line[x] != '\n')
 	{
+		if (is_first_line)
+			world->width = x+1; 
+		else if (x >= world->width)
+			return (0);
 		if (!_world_char_parse(world, line[x], x, world->height))
 			return (0);
 		x++;
-		if (is_first_line)
-			world->width = x; 
 	}
 	return (1);
 }
@@ -73,18 +76,27 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 	line = get_next_line(fd);
 	while (line)
 	{
+		while (world->height * world->width >= world->grid_size)
+		{
+			if (!arena_realloc(arena, world->grid, world->grid_size,
+						world->grid_size * 2))
+				return (NULL);
+			world->grid_size *= 2;
+		}
 		if (!_world_line_parse(world, line))
 			return (free(line), NULL);
 		free(line);
+		world->height++;
+		line = get_next_line(fd);
 	}
 	return (world);
 }
 
-t_world	*world_parse(t_arena *arena)
+t_world	*world_parse(t_arena *arena, char *file_path)
 {
 	int	fd;
 
-	fd = open(DEFAULT_CONF_PATH, O_RDONLY);
+	fd = open(file_path, O_RDONLY);
 	if (fd < 0)
 		return (0);
 	return (_world_grid_parse(arena, fd));

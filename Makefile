@@ -11,7 +11,8 @@ SOURCES = $(addprefix $(SRC_DIR), main.c) \
 		  $(addprefix $(SRC_DIR)vector/, vec2_op.c vec2_fop.c vec2_bool.c \
 		  vec2_utils.c ) \
 		  $(addprefix $(SRC_DIR)game/,  game_loop.c game_render.c \
-		  game_setup.c game_mouse_hook.c game_key_hook.c)
+		  game_setup.c game_mouse_hook.c game_key_hook.c) \
+		  $(addprefix $(SRC_DIR)world/, world_parse.c world_cell.c )
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/ -L$(LIB_DIR)libmem/
@@ -21,6 +22,12 @@ all: libs $(NAME)
 
 libs:
 	$(MAKE) -C $(LIB_DIR) BUILD_DIR=$(BUILD_DIR)
+
+libs-debug:
+	$(MAKE) -C $(LIB_DIR) debug BUILD_DIR=$(BUILD_DIR)
+
+debug: CFLAGS += -g3 -fsanitize=address,undefined
+debug: libs-debug $(NAME)
 
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) $(LDFLAGS) $(LDLIBS) \

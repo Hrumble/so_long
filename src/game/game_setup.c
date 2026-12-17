@@ -13,6 +13,7 @@
 #include "game.h"
 #include "mlx.h"
 #include "libmem.h"
+#include "world.h"
 
 static int	_hooks_init(t_window *window, t_game *game)
 {
@@ -38,11 +39,15 @@ static int	_window_init(t_window *window, t_game *game)
 
 int	game_init(t_game *game)
 {
+	int	ok;
+
 	game->arena = arena_new(4096);
 	if (!game->arena)
 		return (0);
 	game->win = arena_alloc(game->arena, sizeof(t_window));
-	return (_window_init(game->win, game));
+	game->world = world_parse(game->arena, DEFAULT_CONF_PATH);
+	ok = _window_init(game->win, game);
+	return (ok && game->world);
 }
 
 int	game_start(t_game *game)

@@ -5,6 +5,11 @@ all: init-submodules
 		$(MAKE) -C $$lib; \
 	done
 
+debug:
+	for lib in $(LIBS); do \
+		$(MAKE) -C $$lib debug; \
+	done
+
 init-submodules:
 	git submodule update --init --recursive
 
