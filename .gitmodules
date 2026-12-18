@@ -4,3 +4,6 @@
 [submodule "libs/libmem"]
 	path = libs/libmem
 	url = git@github.com:/hrumble/libmem
+[submodule "libs/minilibx-linux"]
+	path = libs/minilibx-linux
+	url = https://github.com/42Paris/minilibx-linux
