@@ -6,11 +6,13 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:13:13 by user              #+#    #+#             */
-/*   Updated: 2026/12/13 12:10:23 by user             ###   ########.fr       */
+/*   Updated: 2026/12/18 18:35:32 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	game_render()
+#include "game.h"
+
+int	game_render(t_game *game)
 {
-	return (1);
+	return (game_render_world(game));
 }

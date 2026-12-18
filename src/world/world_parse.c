@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:40 by user              #+#    #+#             */
-/*   Updated: 2026/12/17 10:31:18 by user             ###   ########.fr       */
+/*   Updated: 2026/12/18 19:07:19 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ static t_world	*_setup_world(t_arena *arena)
 static int	_world_char_parse(t_world *world, char c, int x, int y)
 {
 	if (c == '1')
-		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL));
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL) >= 0);
 	if (c == '0')
-		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE));
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE) >= 0);
 	return (0);
 }
 
@@ -48,8 +48,8 @@ static int	_world_char_parse(t_world *world, char c, int x, int y)
 // However, y is assumed to be world->height.
 static int	_world_line_parse(t_world *world, char *line)
 {
-	const int	is_first_line = world->height == 0;
-	int	x;
+	const int	is_first_line = world->height == 1;
+	int			x;
 
 	x = 0;
 	while (line[x] && line[x] != '\n')
@@ -58,7 +58,7 @@ static int	_world_line_parse(t_world *world, char *line)
 			world->width = x+1; 
 		else if (x >= world->width)
 			return (0);
-		if (!_world_char_parse(world, line[x], x, world->height))
+		if (!_world_char_parse(world, line[x], x, world->height - 1))
 			return (0);
 		x++;
 	}
@@ -76,6 +76,7 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 	line = get_next_line(fd);
 	while (line)
 	{
+		world->height++;
 		while (world->height * world->width >= world->grid_size)
 		{
 			if (!arena_realloc(arena, world->grid, world->grid_size,
@@ -86,7 +87,6 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 		if (!_world_line_parse(world, line))
 			return (free(line), NULL);
 		free(line);
-		world->height++;
 		line = get_next_line(fd);
 	}
 	return (world);

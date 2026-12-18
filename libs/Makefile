@@ -7,7 +7,7 @@ all: init-submodules
 
 debug:
 	for lib in $(LIBS); do \
-		$(MAKE) -C $$lib debug; \
+		$(MAKE) -C $$lib debug || $(MAKE) -C $$lib; \
 	done
 
 init-submodules:

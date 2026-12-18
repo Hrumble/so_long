@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 23:06:56 by user              #+#    #+#             */
-/*   Updated: 2026/12/18 00:00:14 by user             ###   ########.fr       */
+/*   Updated: 2026/12/18 18:58:24 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	tileset_add_tile(t_tileset *set, t_tileimage tile, int id)
 
 t_tileimage	*tileset_get_tile(t_tileset *set, int id)
 {
-	if (!set || id >= set->size)
+	if (!set || id >= set->size || id < 0)
 		return (NULL);
 	return (&set->tiles[id]);
 }

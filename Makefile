@@ -12,7 +12,7 @@ SOURCES = $(addprefix $(SRC_DIR), main.c) \
 		  vec2_utils.c ) \
 		  $(addprefix $(SRC_DIR)game/,  game_loop.c game_render.c \
 		  game_setup.c game_mouse_hook.c game_key_hook.c game_free.c \
-		  game_load_tileset.c) \
+		  game_load_tileset.c game_render_world.c) \
 		  $(addprefix $(SRC_DIR)world/, world_parse.c world_cell.c ) \
 		  $(addprefix $(SRC_DIR)render/, tileset.c tileimage.c tileset_free.c \
 		  ) 
