@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:40 by user              #+#    #+#             */
-/*   Updated: 2026/12/18 19:07:19 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/18 22:30:08 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static t_world	*_setup_world(t_arena *arena)
 	world = arena_alloc(arena, sizeof(t_world));
 	if (!world)
 		return (NULL);
-	world->grid = arena_alloc(arena, sizeof(int) * 16);
+	world->grid = arena_alloc(arena, sizeof(t_cell) * 16);
 	if (!world->grid)
 		return (NULL);
 	world->grid_size = 16;
@@ -79,8 +79,9 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 		world->height++;
 		while (world->height * world->width >= world->grid_size)
 		{
-			if (!arena_realloc(arena, world->grid, world->grid_size,
-						world->grid_size * 2))
+			world->grid = arena_realloc(arena, world->grid, world->grid_size,
+						world->grid_size * 2);
+			if (!world->grid)
 				return (NULL);
 			world->grid_size *= 2;
 		}

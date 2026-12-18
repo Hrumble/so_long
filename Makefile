@@ -7,7 +7,7 @@ SRC_DIR = ./src/
 LIB_DIR = ./libs/
 NAME = ./so_long
 
-SOURCES = $(addprefix $(SRC_DIR), main.c) \
+SOURCES = $(addprefix $(SRC_DIR), main.c logger.c) \
 		  $(addprefix $(SRC_DIR)vector/, vec2_op.c vec2_fop.c vec2_bool.c \
 		  vec2_utils.c ) \
 		  $(addprefix $(SRC_DIR)game/,  game_loop.c game_render.c \

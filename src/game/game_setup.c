@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:18:31 by user              #+#    #+#             */
-/*   Updated: 2026/12/18 01:24:19 by user             ###   ########.fr       */
+/*   Updated: 2026/12/18 20:15:42 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ static int	_hooks_init(t_game *game)
 {
 	if (!mlx_loop_hook(game->win->mlxptr, game_loop_hook, game))
 		return (0);
-	if (!mlx_key_hook(game->win->winptr, game_key_hook, game))
+	if (!mlx_key_hook(game->win->winptr, (void *)game_key_hook, game))
 		return (0);
-	if (!mlx_mouse_hook(game->win->winptr, game_mouse_hook, game))
+	if (!mlx_mouse_hook(game->win->winptr, (void *)game_mouse_hook, game))
 		return (0);
 	return (1);
 }
