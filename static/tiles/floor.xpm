@@ -1,0 +1,28 @@
+/* XPM */
+static char *floor[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 6 1 ",
+"  c #6D4B33",
+". c #7E593B",
+"X c #8D623E",
+"o c #9C6F49",
+"O c #A77752",
+"+ c #B38564",
+/* pixels */
+"++++X+++OOO+O+++",
+"ooOOX+OOoooOOOOO",
+"OO++.OooOOO+++OO",
+".XX. .....   ...",
+"OOOO+++O++.++OoO",
+"OoooOOOOO+X+++OO",
+"OOOOO+++++.+OOoo",
+".XX...  .. .....",
+"++OO++.++++OO+++",
+"OOO+++.+OOOooOOO",
+"OooOO+.++OOOOooO",
+"...... ..X..  ..",
+"+OOOO+++O+++.+++",
+"OOOooOOOOOO+X+OO",
+"O++OOO+++O++.++O",
+".X.. ...X... ..."
+};

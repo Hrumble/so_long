@@ -11,8 +11,11 @@ SOURCES = $(addprefix $(SRC_DIR), main.c) \
 		  $(addprefix $(SRC_DIR)vector/, vec2_op.c vec2_fop.c vec2_bool.c \
 		  vec2_utils.c ) \
 		  $(addprefix $(SRC_DIR)game/,  game_loop.c game_render.c \
-		  game_setup.c game_mouse_hook.c game_key_hook.c) \
-		  $(addprefix $(SRC_DIR)world/, world_parse.c world_cell.c )
+		  game_setup.c game_mouse_hook.c game_key_hook.c game_free.c \
+		  game_load_tileset.c) \
+		  $(addprefix $(SRC_DIR)world/, world_parse.c world_cell.c ) \
+		  $(addprefix $(SRC_DIR)render/, tileset.c tileimage.c tileset_free.c \
+		  ) 
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 LDFLAGS = -L$(LIB_DIR)minilibx-linux/ -L$(LIB_DIR)libft/ -L$(LIB_DIR)libmem/

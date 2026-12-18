@@ -18,15 +18,6 @@
 #include "vector.h"
 #include "world.h"
 
-static int	_world_char_parse(t_world *world, char c, int x, int y)
-{
-	if (c == '1')
-		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL));
-	if (c == '0')
-		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE));
-	return (0);
-}
-
 // Min grid size set to 16 (4x4)
 static t_world	*_setup_world(t_arena *arena)
 {
@@ -42,6 +33,15 @@ static t_world	*_setup_world(t_arena *arena)
 	world->width = 0;
 	world->height = 0;
 	return (world);
+}
+
+static int	_world_char_parse(t_world *world, char c, int x, int y)
+{
+	if (c == '1')
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_WALL));
+	if (c == '0')
+		return (set_cell_at(world, (t_vec2){x, y}, TERRAIN_NONE));
+	return (0);
 }
 
 // x is kept track of here since we go char by char.
