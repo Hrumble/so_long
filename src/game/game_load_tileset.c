@@ -38,7 +38,7 @@ int	game_load_tileset(t_game *game)
 {
 	if (!game)
 		return (0);
-	game->tileset = tileset_new(game->arena, 2);
+	game->tileset = tileset_new(&game->arena, 2);
 	if (!game->tileset)
 		return (0);
 	return (_set_tileset_tiles(game));

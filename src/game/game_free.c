@@ -22,5 +22,5 @@ void	game_free(t_game *game)
 		mlx_destroy_window(game->win->mlxptr, game->win->winptr);
 	if (game->win->mlxptr)
 		mlx_destroy_display(game->win->mlxptr);
-	free(game->arena);
+	free(game->arena.start);
 }

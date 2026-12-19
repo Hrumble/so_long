@@ -26,10 +26,10 @@ static t_world	*_setup_world(t_arena *arena)
 	world = arena_alloc(arena, sizeof(t_world));
 	if (!world)
 		return (NULL);
-	world->grid = arena_alloc(arena, sizeof(t_cell) * 16);
+	world->grid_len = sizeof(t_cell) * 16;
+	world->grid = arena_alloc(arena, world->grid_len);
 	if (!world->grid)
 		return (NULL);
-	world->grid_size = 16;
 	world->width = 0;
 	world->height = 0;
 	return (world);
@@ -77,13 +77,13 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 	while (line)
 	{
 		world->height++;
-		while (world->height * world->width >= world->grid_size)
+		while (world->height * world->width * sizeof(t_cell) >= world->grid_len)
 		{
-			world->grid = arena_realloc(arena, world->grid, world->grid_size,
-						world->grid_size * 2);
+			world->grid = arena_realloc(arena, world->grid, world->grid_len,
+						world->grid_len * 2);
 			if (!world->grid)
 				return (NULL);
-			world->grid_size *= 2;
+			world->grid_len *= 2;
 		}
 		if (!_world_line_parse(world, line))
 			return (free(line), NULL);

@@ -38,11 +38,10 @@ static int	_window_init(t_game *game)
 
 int	game_init(t_game *game)
 {
-	game->arena = arena_new(4096);
-	if (!game->arena)
+	if (!arena_new(&game->arena, 4096))
 		return (0);
-	game->win = arena_alloc(game->arena, sizeof(t_window));
-	game->world = world_parse(game->arena, DEFAULT_CONF_PATH);
+	game->win = arena_alloc(&game->arena, sizeof(t_window));
+	game->world = world_parse(&game->arena, DEFAULT_CONF_PATH);
 	return (game->win
 		&& _window_init(game)
 		&& game->world

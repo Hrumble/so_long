@@ -28,7 +28,7 @@ typedef struct s_world
 {
 	int		width;
 	int		height;
-	int		grid_size;
+	size_t	grid_len;
 	t_cell	*grid;
 	int		*entities;
 }	t_world;

@@ -23,7 +23,7 @@
 # define KEY_SPACE ' ' 
 
 typedef struct	s_game {
-	t_arena		*arena;
+	t_arena		arena;
 	t_window	*win;
 	t_world		*world;
 	t_tileset	*tileset;
