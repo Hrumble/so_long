@@ -11,10 +11,11 @@
 /* ************************************************************************** */
 
 #include "game.h"
+#include "mlx.h"
 
 int	game_loop_hook(t_game *game)
 {
-	(void)game;
+	mlx_clear_window(game->win->mlxptr, game->win->winptr);
 	game_render(game);
 	return (1);
 }

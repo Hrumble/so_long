@@ -17,10 +17,15 @@
 
 void	game_free(t_game *game)
 {
-	tileset_free(game->tileset, game->win);
-	if (game->win->mlxptr && game->win->winptr)
-		mlx_destroy_window(game->win->mlxptr, game->win->winptr);
-	if (game->win->mlxptr)
+	if (!game)
+		return ;
+	if (game->win && game->win->mlxptr)
+	{
+		tileset_free(game->tileset, game->win);
+		if (game->win->mlxptr && game->win->winptr)
+			mlx_destroy_window(game->win->mlxptr, game->win->winptr);
 		mlx_destroy_display(game->win->mlxptr);
+		free(game->win->mlxptr);
+	}
 	free(game->arena.start);
 }

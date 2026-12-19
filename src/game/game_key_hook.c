@@ -15,9 +15,7 @@
 
 int	game_key_hook(int keycode, t_game *game)
 {
-	(void)game;
-	(void)keycode;
 	if (keycode == 'q')
-		mlx_destroy_window(game->win->mlxptr, game->win->winptr);
+		mlx_loop_end(game->win->mlxptr);
 	return (1);
 }

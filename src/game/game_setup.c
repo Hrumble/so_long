@@ -28,6 +28,9 @@ static int	_hooks_init(t_game *game)
 
 static int	_window_init(t_game *game)
 {
+	game->win = arena_alloc(&game->arena, sizeof(t_window));
+	if (!game->win)
+		return (0);
 	game->win->mlxptr = mlx_init();
 	game->win->winptr = NULL;
 	if (!game->win->mlxptr)
@@ -40,12 +43,14 @@ int	game_init(t_game *game)
 {
 	if (!arena_new(&game->arena, 4096))
 		return (0);
-	game->win = arena_alloc(&game->arena, sizeof(t_window));
 	game->world = world_parse(&game->arena, DEFAULT_CONF_PATH);
-	return (game->win
-		&& _window_init(game)
-		&& game->world
-		&& game_load_tileset(game));
+	if (game->world == NULL)
+		return (0);
+	if (!_window_init(game))
+		return (0);
+	if (!game_load_tileset(game))
+		return (0);
+	return (1);
 }
 
 int	game_start(t_game *game)
