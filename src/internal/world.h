@@ -20,8 +20,8 @@
 
 typedef enum e_celltype
 {
+	TERRAIN_NONE,
 	TERRAIN_WALL,
-	TERRAIN_NONE
 }	t_cell;
 
 typedef struct s_world
