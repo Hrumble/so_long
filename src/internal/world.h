@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:47:57 by user              #+#    #+#             */
-/*   Updated: 2026/12/15 11:17:21 by user             ###   ########.fr       */
+/*   Updated: 2026/12/21 16:56:25 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,10 @@ typedef struct s_world
 	int		*entities;
 }	t_world;
 
+// Parses a world (grid) from a file, also validates the parsed world
 t_world	*world_parse(t_arena *arena, char *file_path);
+// Ensures the world is valid
+int		world_validate(t_world *world);
 t_cell	get_cell_at(t_world *world, t_vec2 pos);
 int		set_cell_at(t_world *world, t_vec2 pos, t_cell cell_type);
 // Returns the index of a cell within the grid array

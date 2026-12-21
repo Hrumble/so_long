@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:40 by user              #+#    #+#             */
-/*   Updated: 2026/12/18 22:30:08 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/21 16:57:13 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,10 +95,15 @@ static t_world	*_world_grid_parse(t_arena *arena, int fd)
 
 t_world	*world_parse(t_arena *arena, char *file_path)
 {
-	int	fd;
+	int		fd;
+	t_world *world;
 
 	fd = open(file_path, O_RDONLY);
 	if (fd < 0)
 		return (0);
-	return (_world_grid_parse(arena, fd));
+	world = _world_grid_parse(arena, fd);
+	close(fd);
+	if (world_validate(world))
+		return (world);
+	return (NULL);
 }
